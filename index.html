@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#38BDF8" />
+  <meta name="description" content="ALIY — 15 yoshli Frontend Developer. 1 yillik tajriba, 1000+ loyiha. MIT, Google, Yandex, Amazon maqsadlari. Professional web portfolio." />
+  <meta name="author" content="ALIY" />
+  <meta name="keywords" content="ALIY, Frontend Developer, portfolio, React, JavaScript, O'zbekiston, web dasturchi" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ALIY — Frontend Developer" />
+  <meta property="og:description" content="15 yoshli frontend dasturchi. Minimal, zamonaviy va professional portfolio." />
+  <meta property="og:url" content="https://github.com/uzc1v" />
+  <meta property="og:locale" content="uz_UZ" />
+
+  <title>ALIY — Frontend Developer</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101827'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2338BDF8' font-family='system-ui,sans-serif' font-weight='700' font-size='22' letter-spacing='-1'%3EAL%3C/text%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="intro-locked">
+  <!-- Ambient Background -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Cinematic Intro (preserved) -->
+  <section id="intro-screen" class="intro-screen" aria-label="Kirish animatsiyasi">
+    <div class="intro-backdrop"></div>
+    <div class="intro-content">
+      <div class="intro-monogram-wrap">
+        <svg class="intro-ring" viewBox="0 0 220 220" aria-hidden="true">
+          <circle class="ring-track" cx="110" cy="110" r="102" />
+          <circle class="ring-progress" cx="110" cy="110" r="102" />
+        </svg>
+        <div class="intro-logo" aria-label="ALIY Monogram">
+          <span class="logo-letter">A</span><span class="logo-letter">L</span><span class="logo-letter">I</span><span class="logo-letter">Y</span>
+        </div>
+      </div>
+
+      <p class="intro-caption">FRONTEND DEVELOPER &bull; PORTFOLIO 2026</p>
+
+      <div class="intro-progress-wrap" aria-hidden="true">
+        <div class="intro-progress-bar" id="introProgressBar"></div>
+      </div>
+
+      <button type="button" id="enterSiteBtn" class="btn-enter" aria-label="Portfolio saytiga kirish">
+        <span class="btn-enter-text">PORTFOLIONI OCHISH</span>
+        <span class="btn-enter-icon" aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Navbar -->
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar container" aria-label="Asosiy navigatsiya">
+      <a href="#home" class="brand-mark" aria-label="ALIY bosh sahifa">
+        <span class="brand-text">ALIY<span class="brand-dot"></span></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active" data-section="home">Bosh</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">Bilimlar</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Loyihalar</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">Men haqimda</a></li>
+        <li><a href="#goals" class="nav-link" data-section="goals">Maqsadlar</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Aloqa</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Mavzuni almashtirish" title="Light / Dark">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round" />
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <button type="button" id="replayIntroBtn" class="replay-btn" title="Kirish animatsiyasini qayta ko'rish" aria-label="Intro qayta">
+          <span class="replay-label">INTRO</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menyuni ochish">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <div class="mobile-menu-inner">
+        <div class="mobile-menu-tag">NAVIGATSIYA</div>
+        <ul class="mobile-nav-list">
+          <li><a href="#home" class="mobile-nav-link" data-index="01">Bosh</a></li>
+          <li><a href="#skills" class="mobile-nav-link" data-index="02">Bilimlar</a></li>
+          <li><a href="#projects" class="mobile-nav-link" data-index="03">Loyihalar</a></li>
+          <li><a href="#about" class="mobile-nav-link" data-index="04">Men haqimda</a></li>
+          <li><a href="#goals" class="mobile-nav-link" data-index="05">Maqsadlar</a></li>
+          <li><a href="#gallery" class="mobile-nav-link" data-index="06">Galereya</a></li>
+          <li><a href="#contact" class="mobile-nav-link" data-index="07">Aloqa</a></li>
+        </ul>
+        <div class="mobile-menu-footer">
+          <span>ALIY — FRONTEND DEVELOPER</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- HERO -->
+    <section id="home" class="section hero-section">
+      <div class="container hero-container">
+        <div class="hero-badge reveal-hero">
+          <span class="status-dot"></span>
+          <span>FRONTEND DEVELOPER &bull; 15 YOSH</span>
+        </div>
+
+        <h1 class="hero-title reveal-hero">
+          <span class="hero-monogram">ALIY<span class="hero-slash">.</span></span>
+          <span class="hero-headline">Zamonaviy web tajribalar<br>yarataman.</span>
+        </h1>
+
+        <p class="hero-subtitle reveal-hero">
+          Men 15 yoshli frontend dasturchiman. Bir yillik o'qish va amaliy tajriba davomida 1000+ loyiha ustida ishladim. Maqsadim — bilimni chuqurlashtirish va yirik texnologiya kompaniyalarida o'z o'rnimni topish.
+        </p>
+
+        <div class="hero-cta-group reveal-hero">
+          <a href="#projects" class="btn-primary">
+            <span>Loyihalarni ko'rish</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a href="#contact" class="btn-secondary">Bog'lanish</a>
+        </div>
+
+        <div class="hero-meta-bar reveal-hero">
+          <div class="meta-item">
+            <span class="meta-label">TAJRIBA</span>
+            <span class="meta-value">1 yil</span>
+          </div>
+          <div class="meta-divider" aria-hidden="true"></div>
+          <div class="meta-item">
+            <span class="meta-label">LOYIHALAR</span>
+            <span class="meta-value">1000+</span>
+          </div>
+          <div class="meta-divider" aria-hidden="true"></div>
+          <div class="meta-item">
+            <span class="meta-label">IJTIMOIY</span>
+            <span class="meta-value">
+              <a href="https://github.com/uzc1v" target="_blank" rel="noopener noreferrer">GitHub</a>
+              &nbsp;·&nbsp;
+              <a href="https://instagram.com/uzc1v" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#skills" class="scroll-cue" aria-label="Pastga o'tish">
+        <span class="scroll-cue-text">PASTGA</span>
+        <span class="scroll-cue-line"></span>
+      </a>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section skills-section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-kicker">01 — BILIMLAR</span>
+          <h2 class="section-title">Dasturlash bilimlari</h2>
+          <p class="section-subtitle">Asosiy va amaliy texnologiyalar. Foizlar o'rniga haqiqiy ish tajribasi asosida guruhlangan.</p>
+        </div>
+
+        <div class="skills-categories">
+          <!-- Markup & Structure -->
+          <div class="skill-category reveal-on-scroll">
+            <h3 class="category-title">
+              <span class="category-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7l8-4 8 4M4 7v10l8 4 8-4V7M4 7l8 4 8-4M12 11v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              Markup &amp; Struktura
+            </h3>
+            <div class="skill-tags">
+              <span class="skill-tag">HTML5</span>
+              <span class="skill-tag">Semantic HTML</span>
+              <span class="skill-tag">DOM Manipulation</span>
+            </div>
+          </div>
+
+          <!-- Styling -->
+          <div class="skill-category reveal-on-scroll">
+            <h3 class="category-title">
+              <span class="category-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              Stillar
+            </h3>
+            <div class="skill-tags">
+              <span class="skill-tag">CSS3</span>
+              <span class="skill-tag">SCSS / SASS</span>
+              <span class="skill-tag">Tailwind CSS</span>
+              <span class="skill-tag">Flexbox</span>
+              <span class="skill-tag">CSS Grid</span>
+              <span class="skill-tag">Responsive Web Design</span>
+            </div>
+          </div>
+
+          <!-- JavaScript -->
+          <div class="skill-category reveal-on-scroll">
+            <h3 class="category-title">
+              <span class="category-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              JavaScript
+            </h3>
+            <div class="skill-tags">
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">jQuery</span>
+              <span class="skill-tag">API Integration</span>
+              <span class="skill-tag">Web Animations</span>
+            </div>
+          </div>
+
+          <!-- Frameworks & Architecture -->
+          <div class="skill-category reveal-on-scroll">
+            <h3 class="category-title">
+              <span class="category-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              Frameworks &amp; Arxitektura
+            </h3>
+            <div class="skill-tags">
+              <span class="skill-tag">React.js</span>
+              <span class="skill-tag">JSX</span>
+              <span class="skill-tag">Frontend Architecture</span>
+            </div>
+          </div>
+
+          <!-- Tools & Design -->
+          <div class="skill-category reveal-on-scroll">
+            <h3 class="category-title">
+              <span class="category-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              Vositalar &amp; Dizayn
+            </h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Git</span>
+              <span class="skill-tag">GitHub</span>
+              <span class="skill-tag">UI/UX</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section projects-section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-kicker">02 — LOYIHALAR</span>
+          <h2 class="section-title">Tanlangan ishlar</h2>
+          <p class="section-subtitle">Live demo havolalari orqali loyihalarni ko'rib chiqing. Har bir loyiha real ishlaydigan sayt.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card reveal-on-scroll">
+            <div class="project-top">
+              <span class="project-index">01</span>
+              <span class="project-type">Brend</span>
+            </div>
+            <h3 class="project-name">HONORZOR</h3>
+            <p class="project-desc">HONOR brendi atrofida yaratilgan maxsus web loyiha. Zamonaviy interfeys va responsive dizayn.</p>
+            <div class="project-tags">
+              <span>Frontend</span><span>Responsive</span>
+            </div>
+            <a href="https://honorzor.netlify.app" target="_blank" rel="noopener noreferrer" class="project-link">
+              Live Demo <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="project-card reveal-on-scroll">
+            <div class="project-top">
+              <span class="project-index">02</span>
+              <span class="project-type">Ta'lim</span>
+            </div>
+            <h3 class="project-name">LEVELKIDS</h3>
+            <p class="project-desc">Bolalar uchun interaktiv o'quv platformasi. O'yin va ta'limni birlashtirgan dizayn.</p>
+            <div class="project-tags">
+              <span>Education</span><span>Interactive</span>
+            </div>
+            <a href="https://levelkids.netlify.app" target="_blank" rel="noopener noreferrer" class="project-link">
+              Live Demo <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="project-card reveal-on-scroll">
+            <div class="project-top">
+              <span class="project-index">03</span>
+              <span class="project-type">Oziq-ovqat</span>
+            </div>
+            <h3 class="project-name">FASTFOOD ALI</h3>
+            <p class="project-desc">Fast-food xizmati uchun web sayt. Buyurtma va menyu tajribasiga e'tibor qaratilgan.</p>
+            <div class="project-tags">
+              <span>Web Design</span><span>Frontend</span>
+            </div>
+            <a href="https://fastfoodali1.netlify.app" target="_blank" rel="noopener noreferrer" class="project-link">
+              Live Demo <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="project-card reveal-on-scroll">
+            <div class="project-top">
+              <span class="project-index">04</span>
+              <span class="project-type">Sayohat</span>
+            </div>
+            <h3 class="project-name">ALIY TRAVEL</h3>
+            <p class="project-desc">Sayohat yo'nalishlarini kashf etish va rejalashtirish uchun platforma konsepsiyasi.</p>
+            <div class="project-tags">
+              <span>Travel</span><span>UI</span>
+            </div>
+            <a href="https://aliytravel.netlify.app" target="_blank" rel="noopener noreferrer" class="project-link">
+              Live Demo <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="project-card reveal-on-scroll">
+            <div class="project-top">
+              <span class="project-index">05</span>
+              <span class="project-type">Xizmat</span>
+            </div>
+            <h3 class="project-name">ALIY BARBER</h3>
+            <p class="project-desc">Zamonaviy sartaroshxona sayti. Aniq vizual identifikatsiya va qulay navigatsiya.</p>
+            <div class="project-tags">
+              <span>Business</span><span>Web Design</span>
+            </div>
+            <a href="https://aliybarber.netlify.app" target="_blank" rel="noopener noreferrer" class="project-link">
+              Live Demo <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="project-card reveal-on-scroll">
+            <div class="project-top">
+              <span class="project-index">06</span>
+              <span class="project-type">Produktivlik</span>
+            </div>
+            <h3 class="project-name">MENING KUNIM</h3>
+            <p class="project-desc">Kunlik vazifalarni tashkil etishga yordam beruvchi shaxsiy produktivlik loyihasi.</p>
+            <div class="project-tags">
+              <span>Productivity</span><span>Frontend</span>
+            </div>
+            <a href="https://meningkunimm.netlify.app" target="_blank" rel="noopener noreferrer" class="project-link">
+              Live Demo <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="project-card reveal-on-scroll">
+            <div class="project-top">
+              <span class="project-index">07</span>
+              <span class="project-type">Ijodiy</span>
+            </div>
+            <h3 class="project-name">ALICRAFT</h3>
+            <p class="project-desc">Ijodiy web loyiha. O'ziga xos digital taqdimot va vizual yondashuv.</p>
+            <div class="project-tags">
+              <span>Creative</span><span>Web</span>
+            </div>
+            <a href="https://alicraft.netlify.app" target="_blank" rel="noopener noreferrer" class="project-link">
+              Live Demo <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="project-card reveal-on-scroll">
+            <div class="project-top">
+              <span class="project-index">08</span>
+              <span class="project-type">Marketplace</span>
+            </div>
+            <h3 class="project-name">USTA GO</h3>
+            <p class="project-desc">Mijozlarni malakali ustalarga bog'lovchi xizmat platformasi konsepsiyasi.</p>
+            <div class="project-tags">
+              <span>Platform</span><span>UI/UX</span>
+            </div>
+            <a href="https://usta-go.netlify.app" target="_blank" rel="noopener noreferrer" class="project-link">
+              Live Demo <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="project-card reveal-on-scroll">
+            <div class="project-top">
+              <span class="project-index">09</span>
+              <span class="project-type">O'yin</span>
+            </div>
+            <h3 class="project-name">GAME CLUBS</h3>
+            <p class="project-desc">O'yin klublarini birlashtiruvchi va jamiyat yaratuvchi web platforma.</p>
+            <div class="project-tags">
+              <span>Gaming</span><span>Community</span>
+            </div>
+            <a href="https://gameclubs.netlify.app" target="_blank" rel="noopener noreferrer" class="project-link">
+              Live Demo <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="project-card reveal-on-scroll">
+            <div class="project-top">
+              <span class="project-index">10</span>
+              <span class="project-type">Platforma</span>
+            </div>
+            <h3 class="project-name">NEXSUS ALI</h3>
+            <p class="project-desc">Zamonaviy web yechimlar va integratsiyalar uchun yaratilgan platforma.</p>
+            <div class="project-tags">
+              <span>Platform</span><span>Frontend</span>
+            </div>
+            <a href="https://nexsusali.netlify.app" target="_blank" rel="noopener noreferrer" class="project-link">
+              Live Demo <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-kicker">03 — MEN HAQIMDA</span>
+          <h2 class="section-title">Qisqa tanishtiruv</h2>
+        </div>
+
+        <div class="about-content reveal-on-scroll">
+          <p class="about-lead">
+            Men <strong>15 yoshdaman</strong>. Frontend development bilan shug'ullanaman. Bir yillik o'qish va amaliy tajribam davomida turli web loyihalar yaratdim.
+          </p>
+          <p class="about-body">
+            Maqsadim bilimimni rivojlantirish, <strong>MIT universitetida</strong> tahsil olish va kelajakda <strong>Google, Yandex, Amazon</strong> kabi kompaniyalarda ishlash. Har kuni kod yozish, yangi narsalarni o'rganish va sifatli interfeyslar yaratishga intilaman.
+          </p>
+
+          <div class="about-stats">
+            <div class="stat-item">
+              <span class="stat-value">15</span>
+              <span class="stat-label">Yosh</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">1</span>
+              <span class="stat-label">Yil tajriba</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">1000+</span>
+              <span class="stat-label">Loyiha</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GOALS -->
+    <section id="goals" class="section goals-section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-kicker">04 — MAQSADLAR</span>
+          <h2 class="section-title">Kelajakdagi yo'nalish</h2>
+          <p class="section-subtitle">Bu maqsadlar hozirgi ish yoki o'qish joyi emas — ular kelajakdagi intilishlarim.</p>
+        </div>
+
+        <div class="goals-timeline reveal-on-scroll">
+          <div class="goal-item">
+            <div class="goal-marker" aria-hidden="true"></div>
+            <div class="goal-content">
+              <span class="goal-step">01</span>
+              <h3 class="goal-title">MIT University</h3>
+              <p class="goal-desc">Jahon darajasidagi ta'lim olish va chuqur muhandislik bilimlarini egallash.</p>
+            </div>
+          </div>
+
+          <div class="goal-item">
+            <div class="goal-marker" aria-hidden="true"></div>
+            <div class="goal-content">
+              <span class="goal-step">02</span>
+              <h3 class="goal-title">Google</h3>
+              <p class="goal-desc">Katta miqyosdagi mahsulotlar ustida ishlash va global foydalanuvchilar uchun yechimlar yaratish.</p>
+            </div>
+          </div>
+
+          <div class="goal-item">
+            <div class="goal-marker" aria-hidden="true"></div>
+            <div class="goal-content">
+              <span class="goal-step">03</span>
+              <h3 class="goal-title">Yandex</h3>
+              <p class="goal-desc">Kuchli texnologiya ekotizimida o'z hissamni qo'shish va murakkab tizimlar bilan ishlash.</p>
+            </div>
+          </div>
+
+          <div class="goal-item">
+            <div class="goal-marker" aria-hidden="true"></div>
+            <div class="goal-content">
+              <span class="goal-step">04</span>
+              <h3 class="goal-title">Amazon</h3>
+              <p class="goal-desc">Masshtabli infratuzilma va foydalanuvchi tajribasi sohasida o'sish.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY (preserved) -->
+    <section id="gallery" class="section foto-section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-kicker">05 — GALEREYA</span>
+          <h2 class="section-title">Shaxsiy arxiv</h2>
+          <p class="section-subtitle">Ikki haqiqiy surat. To'liq o'lchamda ko'rish uchun bosing.</p>
+        </div>
+
+        <div class="foto-gallery-grid">
+          <figure class="foto-card reveal-on-scroll" data-index="0">
+            <button type="button" class="foto-trigger"
+              data-src="assets/images/foto-01.jpg"
+              data-title="KAD R 01 — TUN MANZARASI"
+              data-caption="ALIY arxivi • Asl surat 01"
+              aria-label="1-suratni kattalashtirish">
+              <div class="foto-frame">
+                <div class="foto-corner tl" aria-hidden="true"></div>
+                <div class="foto-corner tr" aria-hidden="true"></div>
+                <div class="foto-corner bl" aria-hidden="true"></div>
+                <div class="foto-corner br" aria-hidden="true"></div>
+                <img src="assets/images/foto-01.jpg" alt="ALIY shaxsiy surati 01 — tungi ochiq havoda" class="foto-img" loading="eager" />
+                <div class="foto-overlay">
+                  <span class="foto-zoom-pill">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <circle cx="11" cy="11" r="7" /><path d="M21 21l-4.35-4.35M11 8v6M8 11h6" stroke-linecap="round" />
+                    </svg>
+                    <span>TO'LIQ KO'RISH</span>
+                  </span>
+                </div>
+              </div>
+            </button>
+            <figcaption class="foto-meta">
+              <div class="foto-meta-left">
+                <span class="foto-number">01</span>
+                <span class="foto-label">Tungi manzara</span>
+              </div>
+              <span class="foto-tag">ORIGINAL</span>
+            </figcaption>
+          </figure>
+
+          <figure class="foto-card reveal-on-scroll" data-index="1">
+            <button type="button" class="foto-trigger"
+              data-src="assets/images/foto-02.png"
+              data-title="KAD R 02 — ICHKI BURCHAK"
+              data-caption="ALIY arxivi • Asl surat 02"
+              aria-label="2-suratni kattalashtirish">
+              <div class="foto-frame">
+                <div class="foto-corner tl" aria-hidden="true"></div>
+                <div class="foto-corner tr" aria-hidden="true"></div>
+                <div class="foto-corner bl" aria-hidden="true"></div>
+                <div class="foto-corner br" aria-hidden="true"></div>
+                <img src="assets/images/foto-02.png" alt="ALIY shaxsiy surati 02 — ichki portret" class="foto-img" loading="eager" />
+                <div class="foto-overlay">
+                  <span class="foto-zoom-pill">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <circle cx="11" cy="11" r="7" /><path d="M21 21l-4.35-4.35M11 8v6M8 11h6" stroke-linecap="round" />
+                    </svg>
+                    <span>TO'LIQ KO'RISH</span>
+                  </span>
+                </div>
+              </div>
+            </button>
+            <figcaption class="foto-meta">
+              <div class="foto-meta-left">
+                <span class="foto-number">02</span>
+                <span class="foto-label">Ichki burchak</span>
+              </div>
+              <span class="foto-tag">ORIGINAL</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="contact-card reveal-on-scroll">
+          <div class="contact-info">
+            <span class="section-kicker">06 — ALOQA</span>
+            <h2 class="contact-title">Bog'lanish</h2>
+            <p class="contact-desc">
+              Hamkorlik yoki texnologiya haqida gaplashishni xohlasangiz, Instagram yoki GitHub orqali yozing.
+            </p>
+
+            <div class="contact-links">
+              <a href="https://instagram.com/uzc1v" target="_blank" rel="noopener noreferrer" class="contact-link-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+                <span>@uzc1v — Instagram</span>
+              </a>
+              <a href="https://github.com/uzc1v" target="_blank" rel="noopener noreferrer" class="contact-link-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                </svg>
+                <span>github.com/uzc1v</span>
+              </a>
+            </div>
+          </div>
+
+          <form id="contactForm" class="contact-form" novalidate>
+            <p class="form-note">Bu forma demo rejimida ishlaydi. Xabar yuborilmaydi — faqat local tekshiruv.</p>
+            <div class="form-group">
+              <label for="senderName">Ismingiz</label>
+              <input type="text" id="senderName" name="senderName" placeholder="Ismingizni yozing" required autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="senderEmail">Email</label>
+              <input type="email" id="senderEmail" name="senderEmail" placeholder="email@example.com" required autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label for="senderMessage">Xabar</label>
+              <textarea id="senderMessage" name="senderMessage" rows="4" placeholder="Xabaringizni yozing..." required></textarea>
+            </div>
+            <button type="submit" class="btn-submit">
+              <span>Yuborish (demo)</span>
+            </button>
+            <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">ALIY<span class="brand-dot"></span></span>
+        <span class="footer-copy">&copy; 2026 ALIY. Qiziqish bilan yaratilgan.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Yuqoriga ↑</a>
+        <a href="#projects">Loyihalar</a>
+        <a href="#contact">Aloqa</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightboxModal" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-topbar">
+        <div class="lightbox-heading">
+          <span class="lightbox-title" id="lightboxTitle">KAD R 01</span>
+          <span class="lightbox-caption" id="lightboxCaption">ALIY arxivi</span>
+        </div>
+        <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Yopish (Escape)">
+          <span>ESC</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox-stage">
+        <button type="button" id="lightboxPrev" class="lightbox-nav prev" aria-label="Oldingi surat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <div class="lightbox-image-wrap">
+          <img id="lightboxImg" src="" alt="" class="lightbox-image" />
+        </div>
+        <button type="button" id="lightboxNext" class="lightbox-nav next" aria-label="Keyingi surat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
